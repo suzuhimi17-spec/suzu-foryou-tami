@@ -1,87 +1,179 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="mn">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <title>For you</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#120c2e">
+<title>Тамид зориулав 💛</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#120c2e;overflow:hidden;font-family:'Comfortaa',system-ui,-apple-system,sans-serif;color:#fff;touch-action:manipulation;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+.script{font-family:'Marck Script','Comfortaa',cursive}
+#app{position:fixed;inset:0;height:100%;height:100dvh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#loading{position:absolute;inset:0;background:#120c2e;z-index:40;display:flex;align-items:center;justify-content:center;transition:opacity .9s;font-size:42px}
+#loading.off{opacity:0;pointer-events:none}
+.ld{animation:twk 1.4s ease-in-out infinite}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(6,3,20,.55) 100%)}
+#ui{position:absolute;inset:0;pointer-events:none}
+#ui>*{pointer-events:auto}
+.obj{cursor:pointer}
+
+@keyframes twk{0%,100%{opacity:.5}50%{opacity:1}}
+/* UI */
+#sound{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:19px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:5}
+#intro{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 7vh);text-align:center;pointer-events:none;transition:opacity .9s,transform .9s;padding:0 16px}
+body:not([data-stop="intro"]) #intro{opacity:0;transform:translateY(-24px)}
+.hb{font-family:'Marck Script',cursive;font-size:clamp(28px,8vw,46px);text-shadow:0 2px 16px rgba(0,0,0,.5)}
+.nm{font-family:'Marck Script',cursive;font-size:clamp(60px,19vw,104px);line-height:1.02;color:#ffb8cb;text-shadow:0 3px 22px rgba(255,100,150,.55),0 2px 12px rgba(0,0,0,.4)}
+.sub{font-size:14px;opacity:.92;margin-top:10px;letter-spacing:.3px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+#dock{position:absolute;left:0;right:0;bottom:0;padding:54px 16px calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;flex-direction:column;align-items:center;gap:12px;background:linear-gradient(to top,rgba(12,7,32,.82),rgba(12,7,32,.45) 55%,rgba(12,7,32,0));z-index:4}
+#stopTitle{font-family:'Marck Script',cursive;font-size:30px;text-shadow:0 2px 12px rgba(0,0,0,.6);min-height:36px;transition:opacity .3s;text-align:center}
+#stopHint{font-size:12.5px;opacity:.85;min-height:16px;text-align:center;margin-top:-6px}
+.pill{border:0;border-radius:999px;padding:15px 30px;font:700 16px 'Comfortaa',system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff9a8b,#ff5f8f);box-shadow:0 6px 24px rgba(255,95,143,.5),inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 3px rgba(120,20,50,.45);transition:transform .15s,opacity .3s}
+.pill:active{transform:scale(.95)}
+.pill[disabled]{opacity:.55}
+.pill.small{padding:11px 22px;font-size:14px}
+#stepper{display:flex;align-items:center;gap:12px}
+#stepper button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#stepper button[disabled]{opacity:.25}
+#dots{display:flex;gap:5px;align-items:center}
+#dots i{width:7px;height:5px;border-radius:2px;background:rgba(255,255,255,.28);transition:background .3s,width .3s}
+#dots i.on{background:#ffb8cb;width:20px}
+#dots i.done{background:rgba(255,255,255,.7)}
+#toast{position:absolute;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translate(-50%,-10px);background:rgba(20,10,45,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:10px 18px;border-radius:16px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s;max-width:88vw;text-align:center;z-index:6}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.modal{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;background:rgba(10,6,28,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:20}
+.modal.show{display:flex;animation:fade .35s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px}
+
+.pol{background:#fffaf2;padding:14px 14px 18px;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.55);width:min(82vw,380px);transform:rotate(-2deg);animation:pop .5s}
+@keyframes pop{from{transform:scale(.8) rotate(-8deg);opacity:0}to{transform:rotate(-2deg);opacity:1}}
+.polImg{width:100%;aspect-ratio:1/1;background:#eee center/cover no-repeat;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.polImg img{width:100%;height:100%;object-fit:cover;display:block}
+.polCap{font-family:'Marck Script',cursive;color:#5a4660;font-size:24px;text-align:center;margin-top:12px;min-height:30px}
+.polNav{display:flex;align-items:center;gap:18px;margin-top:22px}
+.polNav button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:26px}
+.polNav span{font-size:14px;opacity:.85;min-width:44px;text-align:center}
+
+.paper{position:relative;width:min(92vw,520px);max-height:80vh;max-height:80dvh;overflow:auto;border-radius:6px;padding:26px 22px 22px 64px;color:#26266a;background-color:#f6cfd8;background-image:linear-gradient(90deg,transparent 46px,rgba(214,80,110,.55) 46px,rgba(214,80,110,.55) 48px,transparent 48px),repeating-linear-gradient(transparent,transparent 33px,rgba(110,110,170,.32) 33px,rgba(110,110,170,.32) 34px);background-attachment:local;box-shadow:0 20px 60px rgba(0,0,0,.55);animation:pop2 .6s}
+@keyframes pop2{from{transform:translateY(40px) scale(.94);opacity:0}to{transform:none;opacity:1}}
+.paper .gr{font-family:'Marck Script',cursive;font-size:27px;line-height:34px;font-weight:700;color:#1f1f66;margin-bottom:0}
+.paper p{font-family:'Marck Script',cursive;font-size:21px;line-height:34px;margin:0 0 34px;opacity:0;animation:lin .9s forwards}
+@keyframes lin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.paper .sg{font-family:'Marck Script',cursive;text-align:right;font-size:22px;line-height:34px;opacity:0;animation:lin .9s forwards}
+.paper .sg b{font-size:30px;color:#a31d48;display:block;line-height:40px}
+.letterBtn{margin-top:20px}
+
+.giftsT{font-family:'Marck Script',cursive;font-size:32px;text-align:center;margin-bottom:6px}
+.giftsS{font-size:13px;opacity:.85;text-align:center;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(90vw,420px)}
+.gc{aspect-ratio:3/4;border:0;border-radius:18px;color:#fff;background:linear-gradient(150deg,#ff9a8b,#ff5f8f 55%,#b36bff);box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 15px 'Comfortaa',sans-serif;transition:transform .25s,opacity .4s;animation:fl 3.2s ease-in-out infinite}
+.gc:nth-child(2){animation-delay:-.8s}.gc:nth-child(3){animation-delay:-1.6s}.gc:nth-child(4){animation-delay:-2.4s}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.gc .em{font-size:44px}
+.gc.off{opacity:.18;pointer-events:none;animation:none}
+.gc.picked{transform:scale(1.06);animation:none}
+.reveal{width:min(90vw,440px);background:linear-gradient(160deg,#fff4ea,#ffd9e4);color:#4a2a45;border-radius:22px;padding:26px 22px;box-shadow:0 20px 60px rgba(0,0,0,.55);animation:pop2 .6s;text-align:center}
+.reveal .em{font-size:48px}
+.reveal h3{font-family:'Marck Script',cursive;font-size:30px;margin:6px 0 10px}
+.reveal p{font-size:15.5px;line-height:1.65;margin:0 0 18px}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+
+.pill.ghost{background:rgba(255,255,255,.16);box-shadow:none;border:1px solid rgba(255,255,255,.3);padding:11px 24px;font-size:14px}
+#fade{position:absolute;inset:0;background:#0a0620;opacity:0;pointer-events:none;transition:opacity .75s;z-index:35}
+#fade.on{opacity:1;pointer-events:auto}
+#sky2{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.6s;z-index:3}
+#sky2.show{opacity:1}
+#sky2 svg{position:absolute;inset:0;width:100%;height:100%}
+#sky2 #arc{stroke-dasharray:6 8;animation:dash 6s linear infinite;filter:drop-shadow(0 0 6px rgba(255,200,160,.9))}
+@keyframes dash{to{stroke-dashoffset:-140}}
+#sky2 .pin{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font:600 13px 'Comfortaa',sans-serif;text-shadow:0 1px 8px #000}
+#sky2 .pin i{width:14px;height:14px;border-radius:50%;background:#fff6d0;box-shadow:0 0 14px 6px rgba(255,214,140,.8),0 0 40px 16px rgba(255,160,120,.4);animation:twk 2s infinite}
+#sky2 .skyT{position:absolute;left:0;right:0;top:19%;text-align:center;font-family:'Marck Script',cursive;font-size:clamp(28px,8vw,44px);line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+#greet{position:absolute;left:0;right:0;top:9%;display:none;flex-direction:column;align-items:center;text-align:center;padding:0 22px;z-index:31;pointer-events:none;opacity:0;transition:opacity 1.6s}
+#greet.show{display:flex;opacity:1}
+#greet .pill{pointer-events:auto;margin-top:18px}
+#greet .gbig{font-family:'Marck Script',cursive;font-size:clamp(34px,10vw,56px);text-shadow:0 3px 24px rgba(255,150,120,.7),0 2px 10px rgba(0,0,0,.6)}
+#greet .gname{font-family:'Marck Script',cursive;font-size:clamp(56px,18vw,100px);line-height:1.05;color:#ffd9b8;text-shadow:0 3px 28px rgba(255,140,100,.8),0 2px 12px rgba(0,0,0,.6)}
+#greet .gtxt{font-size:15px;line-height:1.6;max-width:320px;margin-top:10px;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.futBox{width:min(92vw,420px);max-height:84vh;overflow:auto}
+.fut{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 16px;margin-top:12px;backdrop-filter:blur(8px)}
+.fut .fe{font-size:32px}.fut b{display:block;font-size:16px;margin-bottom:4px}.fut span{font-size:13.5px;line-height:1.5;opacity:.92}
+/* envelope */
+#envWrap{display:flex;flex-direction:column;align-items:center;gap:22px;cursor:pointer;perspective:900px}
+#envWrap .env{position:relative;width:min(78vw,320px);height:min(52vw,214px);transform-style:preserve-3d;animation:envFloat 3s ease-in-out infinite}
+@keyframes envFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.env .envBack{position:absolute;inset:0;background:#e9cdb0;border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.env .envPaper{position:absolute;left:8%;right:8%;top:6%;bottom:6%;background:#fff8ee;border-radius:3px;transition:transform 1s .25s}
+.env .envFront{position:absolute;inset:0;border-radius:6px;background:linear-gradient(135deg,transparent 49.6%,#d9b998 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 49.6%,#d9b998 50%) right/50% 100% no-repeat,linear-gradient(0deg,#e6c7a6,#e6c7a6) bottom/100% 55% no-repeat}
+.env .flap{position:absolute;left:0;right:0;top:0;height:56%;background:#d7b290;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;backface-visibility:visible;z-index:3}
+.env .seal{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#c4263f;color:#ffd9de;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:4;box-shadow:0 3px 10px rgba(0,0,0,.4);transition:opacity .4s}
+#envWrap.open .flap{transform:rotateX(180deg);z-index:0}#envWrap.open .seal{opacity:0}#envWrap.open .envPaper{transform:translateY(-70%)}#envWrap.open .env{animation:none}
+.envHint{font-size:14px;opacity:.9;animation:twk 1.8s infinite}
+#polImg{display:flex;align-items:center;justify-content:center;background:#eee;min-height:200px}
+.polImg{aspect-ratio:auto!important;max-height:58vh}.polImg img{width:100%;height:auto;max-height:58vh;object-fit:contain}
+</style>
 </head>
-<body>
-   <div class="container">
-        <div class="valantines">
-            <div class="envelope"></div>
-            <div class="front"></div>
-            <div class="card">
-                <div class="text">Төрсөн</br>Өдрийн</br>Мэнд!</div>
-                <div class="heart"></div>
-            </div>
-        </div>
-        <div class="hearts">
-            <div class="one"></div>
-            <div class="two"></div>
-            <div class="three"></div>
-            <div class="four"></div>
-            <div class="five"></div>
-        </div>
-        <div class="shadow"></div>
-   </div> 
-    <div class="album">
-  <h2>Gift card сонгоорой 🎁</h2>
-  <p class="album-text">ТАМИ энэ дундаас зөвхөн нэгийг сонгоорой ...</p>
+<body data-stop="intro">
+<div id="app">
+<canvas id="gl"></canvas>
+<div id="nogl" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;padding:30px;background:#120c2e;z-index:50;font-size:15px;line-height:1.6">Таны утас 3D-г дэмжихгүй байна 😢<br>Chrome эсвэл Safari-н шинэ хувилбараар нээгээрэй.</div>
+<div id="loading"><div class="ld">✨</div></div>
+<div id="vig"></div>
 
-  <div class="album-grid">
-    <div class="gift-card">
-      <span class="gift-front">Gift 1</span>
-      <span class="gift-hidden">
-        Одоохондоо би чамтай хамт байж, бодит болзоонд явж чадахгүй ч,
-чамд зориулсан online date эрх өгье 🧡
-Чи хүссэн өдөрөө хэл, би тэр өдөр
-зөвхөн чамд зориулж цаг гаргаад,
-кино үзэж, хоол идэж байгаа юм шиг video call хийе.💌
-      </span>
-    </div>
+<div id="ui">
+ <button id="sound" aria-label="Дуу">🔊</button>
+ <div id="intro">
+  <div class="hb">Төрсөн өдрийн мэнд,</div>
+  <div class="nm">Тами</div>
+  <div class="sub">12 сарын 7 · 20 нас · чамд зориулсан жижигхэн ертөнц</div>
+ </div>
+ <div id="toast"></div>
+ <div id="dock">
+  <div id="stopTitle"></div>
+  <div id="stopHint"></div>
+  <button class="pill" id="act"></button>
+  <button class="pill ghost" id="act2" style="display:none"></button>
+  <div id="stepper"><button id="prev" aria-label="Өмнөх">‹</button><div id="dots"></div><button id="next" aria-label="Дараах">›</button></div>
+ </div>
 
-    <div class="gift-card">
-      <span class="gift-front">Gift 2</span>
-      <span class="gift-hidden">
-        Энэ card бол чамд зориулсан нэг хүсэл биелүүлэх эрх ✨
-Надтай холбоотой юу ч байж болно:
-надаас сонсмоор байгаа үг,
-надтай хамт хийхийг хүсдэг зүйл,
-эсвэл зүгээр л миний өдөртөө юу хийдгийг vlog шиг
-бичиж өг гэж хүртэл хэлж болно.
-Би чадлаараа биелүүлнээ. ✨
-      </span>
-    </div>
+ <div class="modal" id="mPhotos">
+  <button class="x" data-close>✕</button>
+  <div class="pol"><div class="polImg" id="polImg"></div><div class="polCap" id="polCap"></div></div>
+  <div class="polNav"><button id="polPrev">‹</button><span id="polIdx"></span><button id="polNext">›</button></div>
+ </div>
 
-    <div class="gift-card">
-      <span class="gift-front">Gift 3</span>
-      <span class="gift-hidden">
-        Би өдөр бүр чамайг боддог мөртлөө
-тэр бүх мэдрэмжээ бүрэн бичиж өгч чаддаггүй.
-Тиймээс энэ card–д чамд зориулсан урт захидлын амлалт байна 💌
-Чи “захидлаа өг” гэсэн өдөр,
-би чамд үнэн сэтгэлээсээ,
-чамайг яаж хардаг, чамд юуг хүсдэгээ
-бүгдийг нь чин сэтгэлээсээ бичиж явуулна. 💕
-      </span>
-    </div>
+ <div class="modal" id="mLetter">
+  <div id="envWrap"><div class="env"><div class="envBack"></div><div class="envPaper"></div><div class="envFront"></div><div class="flap"></div><div class="seal">♥</div></div><div class="envHint">Дарж нээгээрэй</div></div>
+  <div class="paper" style="display:none"><div id="letterBody"></div></div>
+  <button class="pill small letterBtn" id="letterClose" data-close style="display:none">✉️ Захидлыг хаах</button>
+ </div>
 
-    <div class="gift-card">
-      <span class="gift-front">Gift 4</span>
-      <span class="gift-hidden">
-        Бодит бэлгээ гар дээр нь өгмөөр байхад
-хоорондоо ийм хол байгаадаа жаахан харамсаж байна…
-Гэхдээ энэ card бол ирээдүйд өгөх бодит бэлэг + хамт нэг бүтэн өдөр 🫶
-Бид дараагийн удаа уулзахдаа:
-би чамд бодит бэлгээ өгнө,
-бас тэр өдөр зөвхөн чамд зориулсан
-“чиний төлөөх миний өдөр” болно гэж амлая. 🎁
-      </span>
-    </div>
+ <div class="modal" id="mGifts">
+  <div id="giftsPick">
+   <div class="giftsT">Gift card сонгоорой 🎁</div>
+   <div class="giftsS">ТАМИ энэ дундаас зөвхөн нэгийг сонгоорой ...</div>
+   <div class="grid" id="giftGrid"></div>
   </div>
+  <div id="giftReveal" style="display:none"></div>
+ </div>
+
+ <div class="modal" id="mSecret"><button class="x" data-close>✕</button><div class="reveal"><div class="em">⭐</div><h3 id="secTitle"></h3><p id="secText"></p><button class="pill" data-close>Баярлалаа 💛</button></div></div>
+ <div class="modal" id="mFuture"><button class="x" data-close>✕</button><div class="futBox"><div class="giftsT">Бидний ирээдүй 🗓️</div><div id="futList"></div></div></div>
+ <div id="sky2"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#ff9fb8"/></linearGradient></defs><path id="arc" d="M24,62 Q50,22 78,56" fill="none" stroke="url(#lg)" stroke-width=".7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><div class="pin" style="left:24%;top:62%"><i></i><span>Монгол</span></div><div class="pin" style="left:78%;top:56%"><i></i><span>Солонгос</span></div><div class="skyT">Өөр өөр газар,<br>гэхдээ нэг жижигхэн ертөнц.</div></div>
+ <div id="greet"><div class="gbig">Төрсөн өдрийн мэнд,</div><div class="gname">Болортамир</div><div class="gtxt" id="gtxt"></div><button class="pill small" id="greetClose">Баярлалаа 💛</button></div>
 </div>
-  </div>
-   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script src="script.js"></script>
+<div id="fade"></div>
+<canvas id="fx"></canvas>
+</div>
 
+<script src="config.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
